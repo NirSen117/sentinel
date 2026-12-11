@@ -1,0 +1,31 @@
+# Python environments, caches, generated builds and runtime state
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.py[cod]
+*.pyo
+cachedir/
+build/
+dist/
+release/
+logs/
+scans/
+quarantine/
+inbox/
+data/sentinel_events.db
+
+# Large source archive and full derived training partitions are reproducible from the research data
+CICIDS2017_Complete_Analysis.zip
+data/CIC-MalMem-2022/processed/*.parquet
+!data/CIC-MalMem-2022/processed/feature_schema.json
+!data/CIC-MalMem-2022/processed/label_mapping.json
+!data/CIC-MalMem-2022/processed/preprocessor.joblib
+!data/CIC-MalMem-2022/processed/split_manifest.json
+
+# Generated analysis visuals are outputs, not runtime dependencies
+outputs/graphs/
+outputs/reports/

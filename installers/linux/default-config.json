@@ -1,0 +1,33 @@
+{
+  "capture": {
+    "interface": "",
+    "idle_timeout_seconds": 5.0,
+    "max_flow_seconds": 120.0
+  },
+  "modules": {
+    "nids": true,
+    "endpoint_telemetry": false
+  },
+  "models": {
+    "nids_dir": "/var/lib/sentinel/models/nids",
+    "endpoint_malware_dir": "/var/lib/sentinel/models/endpoint_malware"
+  },
+  "nids_rules": {
+    "rate_window_seconds": 2.0,
+    "flows_per_window": 20,
+    "scan_window_seconds": 10.0,
+    "distinct_destination_ports": 12,
+    "alert_cooldown_seconds": 30.0
+  },
+  "adaptive": {
+    "enabled": true,
+    "detector": "page_hinkley",
+    "delta": 0.005,
+    "threshold": 8.0,
+    "history_size": 5000
+  },
+  "ui": {
+    "refresh_ms": 250,
+    "max_packet_rows": 250
+  }
+}

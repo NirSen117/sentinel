@@ -1,0 +1,3 @@
+# Optional live network telemetry; install separately from core model requirements.
+scapy>=2.5,<3
+river>=0.21,<1

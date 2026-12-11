@@ -1,0 +1,53 @@
+# Configuration for CIC-MalMem-2022 Preprocessing, Analysis, and Modeling Pipeline
+# Completely separate from CICIDS2017 configuration
+
+project:
+  name: "CIC-MalMem-2022 Obfuscated Malware Memory Analysis"
+  random_seed: 42
+
+dataset:
+  name: "CIC-MalMem-2022"
+  paper_citation: "Tristan Carrier, Princy Victor, Ali Tekeoglu, Arash Habibi Lashkari, Detecting Obfuscated Malware using Memory Feature Engineering, ICISSP 2022"
+  official_page: "https://www.unb.ca/cic/datasets/malmem-2022.html"
+  form_url: "https://cicresearch.ca/CICDataset/CICMalMem2022/insert.php"
+  browse_url: "https://cicresearch.ca/CICDataset/CICMalMem2022/browse.php?p=CSVs"
+  mirror_url: "https://huggingface.co/datasets/bvk/CIC-MalMem-2022/resolve/main/MalMem2022.csv"
+  primary_csv: "Obfuscated-MalMem2022.csv"
+  expected_checksums:
+    "Obfuscated-MalMem2022.csv":
+      md5: "677aac819fb3ce2b01c2d8e9a1046640"
+      sha256: "cc7a637a174ffe797e0af0375bce3c09561f0dc8b8115c0a6292718034f5012a"
+      expected_rows: 58596
+      expected_cols: 58
+  targets:
+    binary: "Class"
+    multiclass_coarse: "Category_Coarse"
+    multiclass_fine: "Category"
+  leakage_identifiers:
+    - "Filename"
+
+paths:
+  raw_dir: "data/CIC-MalMem-2022/raw"
+  processed_dir: "data/CIC-MalMem-2022/processed"
+  graphs_dir: "outputs/CIC-MalMem-2022/graphs"
+  reports_dir: "outputs/CIC-MalMem-2022/reports"
+  models_dir: "outputs/CIC-MalMem-2022/models"
+  metrics_dir: "outputs/CIC-MalMem-2022/metrics"
+
+preprocessing:
+  random_seed: 42
+  drop_duplicates: true
+  drop_constants: true
+  scaler_type: "StandardScaler" # Options: StandardScaler, RobustScaler, MinMaxScaler
+  val_size: 0.15
+  test_size: 0.15
+  train_size: 0.70
+  split_strategy: "stratified_grouped" # Grouped by sample hash for malware, stratified for benign
+
+training:
+  random_seed: 42
+  n_jobs: -1
+  models:
+    - "LogisticRegression"
+    - "RandomForestClassifier"
+    - "LGBMClassifier"

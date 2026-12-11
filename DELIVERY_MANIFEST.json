@@ -1,0 +1,39 @@
+{
+  "product": "Sentinel",
+  "version": "1.2.6",
+  "release_directory": "release\\V1.2.6",
+  "source_tree": "release\\V1.2.6\\Source",
+  "source_and_installer_zip": "dist\\Sentinel-V1.2.6-Project.zip",
+  "generated_artifacts": {
+    "windows_installer": {
+      "path": "dist\\Sentinel-Setup-x64.exe",
+      "size_bytes": 193412116,
+      "sha256": "c93773f29a8fe35c39f2d7aecb9e5bf1594f2730f1998ab2bf8edd61d20b57d3"
+    },
+    "source_zip": {
+      "path": "dist\\Sentinel-V1.2.6-Project.zip",
+      "status": "generated and CRC checked by this release script"
+    }
+  },
+  "windows_folder_build": {
+    "executable_exists": true,
+    "python_runtime_dlls": [
+      "python3.dll",
+      "python315.dll"
+    ]
+  },
+  "linux_debian_package": "not generated; requires Linux target build and validation",
+  "verified": [
+    "Changed Python modules compiled",
+    "Rebuilt frozen Windows self-test passed all 14 imports",
+    "Rebuilt Windows Inno Setup installer compiled (dist/Sentinel-Setup-x64.exe)",
+    "Project archive CRC checked"
+  ],
+  "known_limits": [
+    "Physical Npcap capture was not tested on an authorized target interface.",
+    "Full automated test suite was not run for V1.2.6.",
+    "CICIDS live flow feature parity is unverified; learned-model inference remains gated.",
+    "CIC-MalMem live scoring requires a compatible memory-feature collector that is not included.",
+    "Linux package and target install, service, upgrade, and uninstall behavior remain unverified."
+  ]
+}

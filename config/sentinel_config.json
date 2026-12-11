@@ -1,0 +1,23 @@
+{
+  "profile": "desktop",
+  "realtime_protection": true,
+  "scan_interval_seconds": 5.0,
+  "host_telemetry_interval_seconds": 60.0,
+  "nids_rules": {
+    "rate_window_seconds": 2.0,
+    "flows_per_window": 20,
+    "scan_window_seconds": 10.0,
+    "distinct_destination_ports": 12,
+    "alert_cooldown_seconds": 30.0
+  },
+  "auto_quarantine_inbox": true,
+  "auto_quarantine_files": false,
+  "watched_folders": [
+    "C:\\Users\\Niran\\Desktop\\Project\\IDSmodel-main\\SentinelModular\\inbox\\auto",
+    "C:\\Users\\Niran\\Desktop\\Project\\IDSmodel-main\\SentinelModular\\inbox\\nids",
+    "C:\\Users\\Niran\\Desktop\\Project\\IDSmodel-main\\SentinelModular\\inbox\\malware"
+  ],
+  "api_token": "",
+  "last_host_scan_utc": null,
+  "last_inbox_scan_utc": null
+}

@@ -1,0 +1,32 @@
+[Unit]
+Description=Sentinel V1.2.7 headless live network monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sentinel
+Group=sentinel
+Environment=CYBERGUARD_CONFIG=/etc/sentinel/config.json
+Environment=XDG_DATA_HOME=/var/lib
+WorkingDirectory=/var/lib/sentinel
+ExecStart=/usr/bin/sentinel --headless
+Restart=on-failure
+RestartSec=5
+StateDirectory=sentinel
+StateDirectoryMode=0750
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_PACKET
+CapabilityBoundingSet=CAP_NET_RAW CAP_NET_ADMIN
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN
+ReadWritePaths=/var/lib/sentinel
+
+[Install]
+WantedBy=multi-user.target

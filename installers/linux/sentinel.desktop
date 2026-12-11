@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Sentinel V1.2.7
+Comment=Native live network threat monitor
+Exec=__EXEC__
+Icon=sentinel
+Terminal=false
+Categories=System;Security;Monitor;
+StartupNotify=true

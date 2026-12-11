@@ -1,0 +1,16 @@
+services:
+  sentinel-ui:
+    build: .
+    command: streamlit run app.py --server.address=0.0.0.0 --server.port=8501
+    ports: ["8501:8501"]
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+    restart: unless-stopped
+  sentinel-api:
+    build: .
+    command: uvicorn api:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
+    volumes:
+      - ./outputs:/app/outputs:ro
+    restart: unless-stopped

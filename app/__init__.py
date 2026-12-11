@@ -1,0 +1,1 @@
+"""Native Sentinel desktop interface."""

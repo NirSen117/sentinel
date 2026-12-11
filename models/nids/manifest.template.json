@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "module_id": "nids",
+  "input_type": "network_flow",
+  "artifact": "model.joblib",
+  "loader": "joblib",
+  "feature_columns": [
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "SYN Flag Count",
+    "ACK Flag Count"
+  ],
+  "feature_map": {
+    "Flow Duration": "flow_duration",
+    "Total Fwd Packets": "total_fwd_packets",
+    "Total Backward Packets": "total_bwd_packets",
+    "Total Length of Fwd Packets": "total_fwd_bytes",
+    "Total Length of Bwd Packets": "total_bwd_bytes",
+    "Flow Bytes/s": "flow_bytes_per_second",
+    "Flow Packets/s": "flow_packets_per_second",
+    "SYN Flag Count": "syn_count",
+    "ACK Flag Count": "ack_count"
+  },
+  "defaults": {},
+  "benign_labels": [
+    "BENIGN",
+    "normal",
+    "0"
+  ],
+  "threshold": 0.75,
+  "label_map": {},
+  "severity_map": {},
+  "feature_multipliers": {}
+}

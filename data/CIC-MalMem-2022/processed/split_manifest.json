@@ -1,0 +1,30 @@
+{
+  "random_seed": 42,
+  "split_strategy": "Group-aware on Malware (by sample_id) + Stratified random on Benign",
+  "partitions": {
+    "train": {
+      "total_rows": 40609,
+      "benign_count": 20461,
+      "malware_count": 20148,
+      "unique_malware_samples": 2034
+    },
+    "val": {
+      "total_rows": 8724,
+      "benign_count": 4385,
+      "malware_count": 4339,
+      "unique_malware_samples": 436
+    },
+    "test": {
+      "total_rows": 8694,
+      "benign_count": 4385,
+      "malware_count": 4309,
+      "unique_malware_samples": 436
+    }
+  },
+  "grouped_split_validation": {
+    "malware_train_val_overlap": 0,
+    "malware_train_test_overlap": 0,
+    "malware_val_test_overlap": 0,
+    "benign_limitation_note": "Benign memory records lack executable/session identifiers in the official dataset tables. All 29,298 benign rows have Filename='Benign'. Grouping on benign sample IDs is therefore impossible without external session logs, so stratified random sampling is used for benign records."
+  }
+}

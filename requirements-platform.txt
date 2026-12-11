@@ -1,0 +1,8 @@
+-r requirements.txt
+# Existing model artefacts in the supplied repository were serialized with scikit-learn 1.9.1.
+scikit-learn==1.9.1
+streamlit>=1.36,<2
+fastapi>=0.110,<1
+uvicorn[standard]>=0.29,<1
+python-multipart>=0.0.9
+psutil>=5.9,<8

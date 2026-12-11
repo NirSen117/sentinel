@@ -1,0 +1,40 @@
+{
+  "dataset_name": "CIC-MalMem-2022",
+  "citation": "Tristan Carrier, Princy Victor, Ali Tekeoglu, Arash Habibi Lashkari, Detecting Obfuscated Malware using Memory Feature Engineering, ICISSP 2022",
+  "official_source_url": "https://www.unb.ca/cic/datasets/malmem-2022.html",
+  "download_date": "2026-11-17 06:43:50 UTC",
+  "primary_file": {
+    "filename": "Obfuscated-MalMem2022.csv",
+    "path": "data/CIC-MalMem-2022/raw/Obfuscated-MalMem2022.csv",
+    "size_bytes": 19635558,
+    "md5": "677aac819fb3ce2b01c2d8e9a1046640",
+    "sha256": "cc7a637a174ffe797e0af0375bce3c09561f0dc8b8115c0a6292718034f5012a"
+  },
+  "additional_files": [
+    {
+      "filename": "Output1.csv",
+      "path": "data/CIC-MalMem-2022/raw/Output1.csv",
+      "source_url": "https://cicresearch.ca/CICDataset/CICMalMem2022/download.php?file=CSVs%2FOutput1.csv",
+      "size_bytes": 64488,
+      "md5": "1b08994b55727c2162f4f6008c058e5c",
+      "sha256": "3330b0226fb5c9dbcfea80d7971b13bfd7c4d5d8805253b79bad45fd52674df5"
+    },
+    {
+      "filename": "output2.csv",
+      "path": "data/CIC-MalMem-2022/raw/output2.csv",
+      "source_url": "https://cicresearch.ca/CICDataset/CICMalMem2022/download.php?file=CSVs%2Foutput2.csv",
+      "size_bytes": 149685,
+      "md5": "da0276b36f51b60dce4be5cfbccd0ea5",
+      "sha256": "ffc4943e1cc8ebe3f9cf2bb046dc6feae2092e8d9c95f1d7663e3bef7af56aef"
+    },
+    {
+      "filename": "output3.csv",
+      "path": "data/CIC-MalMem-2022/raw/output3.csv",
+      "source_url": "https://cicresearch.ca/CICDataset/CICMalMem2022/download.php?file=CSVs%2Foutput3.csv",
+      "size_bytes": 152875,
+      "md5": "bb3a05f0411c1e70bf1260e91b336324",
+      "sha256": "349a8c7a85f6732f9594c43836d1c76293ed232444332fe2f4a41a25254e4fe1"
+    }
+  ],
+  "manual_placement_instructions": "Place 'Obfuscated-MalMem2022.csv' directly at '/home/niranjans/Projects/CICIDS2017-Analysis/data/CIC-MalMem-2022/raw/Obfuscated-MalMem2022.csv'."
+}

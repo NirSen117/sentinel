@@ -1,0 +1,104 @@
+{
+  "schema": {
+    "dataset_name": "CIC-MalMem-2022",
+    "total_raw_records": 58596,
+    "clean_records": 58027,
+    "exact_duplicates_dropped": 569,
+    "raw_features_count": 55,
+    "constant_features_dropped": [
+      "pslist.nprocs64bit",
+      "handles.nport",
+      "svcscan.interactive_process_services"
+    ],
+    "active_features_count": 52,
+    "active_features_list": [
+      "pslist.nproc",
+      "pslist.nppid",
+      "pslist.avg_threads",
+      "pslist.avg_handlers",
+      "dlllist.ndlls",
+      "dlllist.avg_dlls_per_proc",
+      "handles.nhandles",
+      "handles.avg_handles_per_proc",
+      "handles.nfile",
+      "handles.nevent",
+      "handles.ndesktop",
+      "handles.nkey",
+      "handles.nthread",
+      "handles.ndirectory",
+      "handles.nsemaphore",
+      "handles.ntimer",
+      "handles.nsection",
+      "handles.nmutant",
+      "ldrmodules.not_in_load",
+      "ldrmodules.not_in_init",
+      "ldrmodules.not_in_mem",
+      "ldrmodules.not_in_load_avg",
+      "ldrmodules.not_in_init_avg",
+      "ldrmodules.not_in_mem_avg",
+      "malfind.ninjections",
+      "malfind.commitCharge",
+      "malfind.protection",
+      "malfind.uniqueInjections",
+      "psxview.not_in_pslist",
+      "psxview.not_in_eprocess_pool",
+      "psxview.not_in_ethread_pool",
+      "psxview.not_in_pspcid_list",
+      "psxview.not_in_csrss_handles",
+      "psxview.not_in_session",
+      "psxview.not_in_deskthrd",
+      "psxview.not_in_pslist_false_avg",
+      "psxview.not_in_eprocess_pool_false_avg",
+      "psxview.not_in_ethread_pool_false_avg",
+      "psxview.not_in_pspcid_list_false_avg",
+      "psxview.not_in_csrss_handles_false_avg",
+      "psxview.not_in_session_false_avg",
+      "psxview.not_in_deskthrd_false_avg",
+      "modules.nmodules",
+      "svcscan.nservices",
+      "svcscan.kernel_drivers",
+      "svcscan.fs_drivers",
+      "svcscan.process_services",
+      "svcscan.shared_process_services",
+      "svcscan.nactive",
+      "callbacks.ncallbacks",
+      "callbacks.nanonymous",
+      "callbacks.ngeneric"
+    ],
+    "scaler_type": "StandardScaler",
+    "leakage_fields_excluded": [
+      "Filename"
+    ],
+    "leakage_rationale": "Filename contains sample hashes and malware class names (e.g. 'Ransomware-Ako-...'). Excluding Filename prevents 100% artificial accuracy and target memorization."
+  },
+  "splits": {
+    "random_seed": 42,
+    "split_strategy": "Group-aware on Malware (by sample_id) + Stratified random on Benign",
+    "partitions": {
+      "train": {
+        "total_rows": 40609,
+        "benign_count": 20461,
+        "malware_count": 20148,
+        "unique_malware_samples": 2034
+      },
+      "val": {
+        "total_rows": 8724,
+        "benign_count": 4385,
+        "malware_count": 4339,
+        "unique_malware_samples": 436
+      },
+      "test": {
+        "total_rows": 8694,
+        "benign_count": 4385,
+        "malware_count": 4309,
+        "unique_malware_samples": 436
+      }
+    },
+    "grouped_split_validation": {
+      "malware_train_val_overlap": 0,
+      "malware_train_test_overlap": 0,
+      "malware_val_test_overlap": 0,
+      "benign_limitation_note": "Benign memory records lack executable/session identifiers in the official dataset tables. All 29,298 benign rows have Filename='Benign'. Grouping on benign sample IDs is therefore impossible without external session logs, so stratified random sampling is used for benign records."
+    }
+  }
+}

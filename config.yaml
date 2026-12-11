@@ -1,0 +1,57 @@
+# Configuration for CICIDS2017 Preprocessing, Analysis, and Modeling Pipeline
+
+project:
+  name: "CICIDS2017 Intrusion Detection Pipeline"
+  random_seed: 42
+
+dataset:
+  official_page: "https://www.unb.ca/cic/datasets/ids-2017.html"
+  form_url: "https://cicresearch.ca/CICDataset/CIC-IDS-2017/insert.php"
+  browse_url: "https://cicresearch.ca/CICDataset/CIC-IDS-2017/browse.php"
+  download_url: "https://cicresearch.ca/CICDataset/CIC-IDS-2017/download.php?file=CIC-IDS-2017%2FCSVs%2FMachineLearningCSV.zip"
+  md5_url: "https://cicresearch.ca/CICDataset/CIC-IDS-2017/download.php?file=CIC-IDS-2017%2FCSVs%2FMachineLearningCSV.md5"
+  expected_md5: "4f83860afbf29cac8163854095bf6cf7"
+  archive_name: "MachineLearningCSV.zip"
+  target_column: "Label"
+  binary_target_column: "Binary_Label"
+  multiclass_target_column: "Multi_Label"
+
+paths:
+  raw_dir: "data/raw"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  graphs_dir: "outputs/graphs"
+  reports_dir: "outputs/reports"
+  models_dir: "outputs/models"
+  metrics_dir: "outputs/metrics"
+  logs_dir: "logs"
+
+preprocessing:
+  drop_duplicates: true
+  handle_infinity: "nan"  # Replace inf with nan then impute or drop
+  missing_value_strategy: "drop" # Drop rows with NaN or median impute
+  variance_threshold: 0.0 # Remove zero variance constant features
+  correlation_threshold: 0.98 # Threshold for flagging highly collinear features
+  chunk_size: 100000 # Memory-safe processing chunk size
+
+feature_engineering:
+  test_size: 0.20
+  val_size: 0.10
+  scaler_type: "StandardScaler" # Options: StandardScaler, MinMaxScaler, RobustScaler
+  run_scaler_comparison: true
+  mutual_info_top_k: 25
+  sample_size_for_tsne: 5000
+  sample_size_for_pca: 20000
+  sample_size_for_eda: 100000
+
+training:
+  models:
+    - "LogisticRegression"
+    - "DecisionTreeClassifier"
+    - "RandomForestClassifier"
+    - "ExtraTreesClassifier"
+    - "XGBClassifier"
+    - "LGBMClassifier"
+  class_weight: "balanced"
+  n_jobs: -1
+  max_samples_train: 200000 # Representative stratified subsample for training efficiency if full dataset is massive

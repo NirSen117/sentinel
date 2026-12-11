@@ -1,0 +1,1 @@
+Place the trusted trained NIDS artifact and `manifest.json` in this directory. Copy `manifest.template.json` to `manifest.json` and edit the feature columns/mapping to match the real training pipeline exactly. Do not put an artifact in this repository unless the team intends to publish it.

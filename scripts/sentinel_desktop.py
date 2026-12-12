@@ -19,7 +19,7 @@ def runtime_self_test() -> int:
     modules = (
         "PySide6.QtWidgets", "numpy", "pandas", "scipy", "sklearn", "joblib",
         "lightgbm", "xgboost", "shap", "scapy.all", "psutil",
-        "sentinel.engine", "sentinel.novelty", "src.explainability",
+        "sentinel.engine", "sentinel.novelty", "src.explainability", "src.cic_malmem_2022",
     )
     results = {}
     for name in modules:
@@ -28,13 +28,20 @@ def runtime_self_test() -> int:
             results[name] = "ok"
         except Exception as exc:
             results[name] = f"error: {type(exc).__name__}: {exc}"
+    try:
+        from app.window import available_malware_models
+        available = available_malware_models("binary")
+        results["bundled_malmem_binary_models"] = ", ".join(available) if available else "error: no loadable binary MalMem models"
+    except Exception as exc:
+        results["bundled_malmem_binary_models"] = f"error: {type(exc).__name__}: {exc}"
     report = {
         "application": "Sentinel",
         "version": "1.2.7",
         "frozen": bool(getattr(sys, "frozen", False)),
         "bundle_directory": str(getattr(sys, "_MEIPASS", ROOT)),
         "modules": results,
-        "passed": all(value == "ok" for value in results.values()),
+        "passed": all(results.get(name) == "ok" for name in modules)
+                  and not str(results.get("bundled_malmem_binary_models", "")).startswith("error:"),
     }
     local = Path(os.environ.get("LOCALAPPDATA", Path.home()))
     report_path = local / "Sentinel" / "logs" / "runtime-self-test.json"

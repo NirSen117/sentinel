@@ -3,7 +3,7 @@
 from pathlib import Path
 import importlib.util
 import sys
-from PyInstaller.utils.hooks import collect_all, collect_dynamic_libs
+from PyInstaller.utils.hooks import collect_all, collect_dynamic_libs, collect_submodules
 
 ROOT = Path(SPECPATH).resolve()
 if ROOT.is_file():
@@ -34,6 +34,7 @@ hiddenimports = [
     "sklearn.utils._weight_vector", "sklearn.neighbors._partition_nodes",
     "lightgbm", "xgboost", "shap", "scapy.all", "psutil",
 ]
+hiddenimports.extend(collect_submodules("src.cic_malmem_2022"))
 shap_datas, shap_binaries, shap_hiddenimports = collect_all("shap")
 datas.extend(shap_datas)
 binaries.extend(shap_binaries)

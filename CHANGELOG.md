@@ -3,6 +3,7 @@
 ## Sentinel V1.2.7 — 2026-12-11
 
 - Added a readable SHAP explanation panel alongside the global and local graphs. It names the model output and summarizes the strongest signed feature contributions, with explicit limits on causality and live-rule interpretation.
+- Fixed latest-NIDS SHAP to load the exact model that produced the saved binary result and explain the final row from that prediction batch; it now rejects stale model/output mismatches with a visible explanation error.
 - Added a bounded six-record CIC-MalMem demo that runs bundled raw memory-feature examples through the saved preprocessing and selected classifier, then shows predictions and labeled benchmark metrics.
 - Updated Windows, Linux, desktop, installer, and source version metadata to V1.2.7.
 - Added explanation-summary regression tests and a complete presentation script in `PRESENTATION_SCRIPT_V1.2.7.md`.

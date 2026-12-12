@@ -3180,11 +3180,27 @@ class SentinelWindow(QMainWindow):
     def start_shap_explanation(self, source: str):
         if hasattr(self, "shap_job") and self.shap_job.isRunning():
             return
-        selected_model = self.shap_model.currentText()
-        effective_model = self.last_model if source == "latest" else selected_model
+        latest_frame = None
+        latest_prediction = None
+        if source == "latest":
+            if self.last_frame is None or self.last_results is None or self.last_module != "NIDS":
+                self.shap_explanation_failed("Run a NIDS prediction first.")
+                return
+            if self.last_task != "binary":
+                self.shap_explanation_failed("Latest-result SHAP is available for binary NIDS predictions.")
+                return
+            if self.last_frame.empty or self.last_results.empty:
+                self.shap_explanation_failed("The latest NIDS prediction contains no records to explain.")
+                return
+            effective_model = self.last_model
+            latest_frame = self.last_frame.iloc[[-1]].copy()
+            latest_prediction = int(self.last_results.iloc[-1]["prediction"])
+        else:
+            effective_model = self.shap_model.currentText()
         if effective_model not in nids_model_availability("binary")[0]:
             self.shap_explanation_failed(f"{effective_model} is unavailable because its model artifact failed validation.")
             return
+        model_name = effective_model
         self.shap_status.setText("Calculating TreeSHAP values…")
         self.explain_sample_button.setEnabled(False)
         self.explain_latest_button.setEnabled(False)
@@ -3196,7 +3212,7 @@ class SentinelWindow(QMainWindow):
             from src.platform_inference import MODEL_DIR, nids_features
             features = nids_features()
             scaler = joblib.load(MODEL_DIR / "fitted_standard_scaler.joblib")
-            active_model_name = selected_model
+            active_model_name = model_name
             model = joblib.load(MODEL_DIR / f"{active_model_name}_binary.joblib")
             if source == "sample":
                 sample_path = get_bundle_dir() / "data" / "processed" / "cicids2017_sample_100k.csv"
@@ -3216,18 +3232,16 @@ class SentinelWindow(QMainWindow):
                         break
                 frame = pd.concat(selected[0] + selected[1], ignore_index=True)
                 raw = frame[features].apply(pd.to_numeric, errors="coerce").replace([np.inf, -np.inf], np.nan).fillna(0)
+                predicted_class = int(model.predict(scaler.transform(raw.iloc[:1]))[0])
             else:
-                if self.last_frame is None or self.last_module != "NIDS":
-                    raise ValueError("Run a NIDS prediction first.")
-                model = joblib.load(MODEL_DIR / f"{self.last_model}_{self.last_task}.joblib")
-                active_model_name = self.last_model
-                if self.last_task != "binary":
-                    raise ValueError("Latest-result SHAP is available for binary NIDS predictions.")
-                raw = self.last_frame[features].apply(pd.to_numeric, errors="coerce").replace([np.inf, -np.inf], np.nan).fillna(0).iloc[:48]
+                raw = latest_frame[features].apply(pd.to_numeric, errors="coerce").replace([np.inf, -np.inf], np.nan).fillna(0)
+                predicted_class = latest_prediction
             scaled = pd.DataFrame(scaler.transform(raw), columns=features)
-            first_prediction = int(model.predict(scaled.iloc[:1])[0])
-            result = explain_tree_model(model, scaled, max_rows=min(48, len(scaled)), class_index=first_prediction)
-            result["predicted_label"] = "ATTACK" if first_prediction == 1 else "BENIGN"
+            actual_model_class = int(model.predict(scaled.iloc[:1])[0])
+            if source == "latest" and actual_model_class != predicted_class:
+                raise ValueError("The saved prediction does not match the currently loaded model output; rerun NIDS prediction before explaining it.")
+            result = explain_tree_model(model, scaled, max_rows=min(48, len(scaled)), class_index=predicted_class)
+            result["predicted_label"] = "ATTACK" if predicted_class == 1 else "BENIGN"
             result["model_name"] = active_model_name
             result["source"] = source
             return result
